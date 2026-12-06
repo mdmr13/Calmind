@@ -1,0 +1,276 @@
+
+{% extends 'web/base.html' %}
+
+{% block content %}
+
+<style>
+    :root {
+        --verde-principal: #6f9b83;
+        --verde-oscuro: #426b57;
+        --verde-claro: #eaf3ed;
+        --fondo: #f5f8f5;
+        --texto: #34483c;
+    }
+
+    body {
+        background-color: var(--fondo);
+    }
+
+    .historial-contenedor {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 45px 20px;
+        color: var(--texto);
+    }
+
+    .encabezado-historial {
+        margin-bottom: 30px;
+    }
+
+    .encabezado-historial h2 {
+        color: var(--verde-oscuro);
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .encabezado-historial p {
+        color: #718078;
+        font-size: 1rem;
+    }
+
+    .tarjeta-historial {
+        background: white;
+        border: 1px solid #e3ece5;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 5px 18px rgba(57, 91, 70, 0.06);
+    }
+
+    .titulo-tabla {
+        color: var(--verde-oscuro);
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .tabla-historial {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+    .tabla-historial thead th {
+        background-color: var(--verde-claro);
+        color: var(--verde-oscuro);
+        font-weight: 600;
+        border-bottom: 2px solid #d8e7dc;
+        padding: 16px 12px;
+        white-space: nowrap;
+    }
+
+    .tabla-historial tbody td {
+        padding: 16px 12px;
+        color: #53645a;
+        border-color: #edf1ed;
+    }
+
+    .tabla-historial tbody tr:hover {
+        background-color: #f6faf7;
+    }
+
+    .clasificacion {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .clasificacion-basica {
+        background-color: #e1f1e5;
+        color: #39734c;
+    }
+
+    .clasificacion-moderada {
+        background-color: #fff1d5;
+        color: #946b20;
+    }
+
+    .clasificacion-prioritaria {
+        background-color: #f9e3e1;
+        color: #a64e48;
+    }
+
+    .sin-evaluaciones {
+        text-align: center;
+        padding: 45px 20px;
+        background: var(--verde-claro);
+        border-radius: 16px;
+    }
+
+    .sin-evaluaciones h5 {
+        color: var(--verde-oscuro);
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .sin-evaluaciones p {
+        color: #718078;
+        margin-bottom: 20px;
+    }
+
+    .btn-calmi {
+        background-color: var(--verde-principal);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 11px 22px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.2s;
+    }
+
+    .btn-calmi:hover {
+        background-color: var(--verde-oscuro);
+        color: white;
+    }
+
+    .btn-regresar {
+        display: inline-block;
+        margin-top: 25px;
+        color: var(--verde-oscuro);
+        border: 1px solid #b9d0c0;
+        border-radius: 10px;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .btn-regresar:hover {
+        background-color: var(--verde-claro);
+        color: var(--verde-oscuro);
+    }
+
+    @media (max-width: 768px) {
+        .historial-contenedor {
+            padding: 30px 12px;
+        }
+
+        .tarjeta-historial {
+            padding: 15px;
+        }
+
+        .tabla-historial {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<div class="historial-contenedor">
+
+    <div class="encabezado-historial">
+        <h2>Mi historial de evaluaciones</h2>
+        <p>
+            Consulta tus resultados anteriores y conoce la orientación
+            generada por el sistema inteligente de Calmind.
+        </p>
+    </div>
+
+    {% if evaluaciones %}
+
+        <div class="tarjeta-historial">
+
+            <div class="titulo-tabla">
+                <i class="bi bi-clock-history me-2"></i>
+                Evaluaciones registradas
+            </div>
+
+            <div class="table-responsive">
+                <table class="table tabla-historial table-hover text-center">
+
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Puntaje de estrés</th>
+                            <th>Calidad del descanso</th>
+                            <th>Carga académica</th>
+                            <th>Valor de orientación</th>
+                            <th>Clasificación</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for evaluacion in evaluaciones %}
+                        <tr>
+                            <td>
+                                {{ evaluacion.fecha|date:"d/m/Y H:i" }}
+                            </td>
+
+                            <td>
+                                {{ evaluacion.puntaje_estres }} / 40
+                            </td>
+
+                            <td>
+                                {{ evaluacion.descanso }} / 10
+                            </td>
+
+                            <td>
+                                {{ evaluacion.carga_academica }} / 10
+                            </td>
+
+                            <td>
+                                {{ evaluacion.valor_orientacion|floatformat:2 }} / 10
+                            </td>
+
+                            <td>
+                                {% if evaluacion.clasificacion == 'basica' %}
+                                    <span class="clasificacion clasificacion-basica">
+                                        Básica
+                                    </span>
+
+                                {% elif evaluacion.clasificacion == 'moderada' %}
+                                    <span class="clasificacion clasificacion-moderada">
+                                        Moderada
+                                    </span>
+
+                                {% else %}
+                                    <span class="clasificacion clasificacion-prioritaria">
+                                        Prioritaria
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="sin-evaluaciones">
+            <h5>Aún no tienes evaluaciones registradas</h5>
+
+            <p>
+                Completa tu primer cuestionario para comenzar a consultar
+                tu historial de bienestar.
+            </p>
+
+            <a href="{% url 'cuestionario' %}" class="btn-calmi">
+                Realizar cuestionario
+            </a>
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'panel' %}" class="btn-regresar">
+        <i class="bi bi-arrow-left me-2"></i>
+        Volver al panel
+    </a>
+
+</div>
+
+{% endblock %}

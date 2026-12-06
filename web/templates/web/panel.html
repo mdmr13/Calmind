@@ -1,78 +1,669 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Panel principal</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Mi espacio | Calmind</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #39796b;
+            --verde-oscuro: #285e53;
+            --verde-claro: #e4f1ec;
+            --fondo: #f5f8f6;
+            --texto: #263d37;
+            --borde: #e5ede8;
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, sans-serif;
+        }
+
+        /* Barra superior */
+        .navbar {
+            background-color: white;
+            border-bottom: 1px solid var(--borde);
+            padding: 14px 0;
+        }
+
+        .navbar-brand {
+            color: var(--verde-oscuro);
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .navbar-brand:hover {
+            color: var(--verde);
+        }
+
+        .usuario-btn {
+            color: var(--verde-oscuro);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 9px 14px;
+        }
+
+        .usuario-btn:hover {
+            background-color: var(--verde-claro);
+            color: var(--verde-oscuro);
+        }
+
+        /* Menú lateral */
+        .sidebar {
+            background-color: white;
+            border-right: 1px solid var(--borde);
+            min-height: calc(100vh - 70px);
+            padding: 30px 18px;
+        }
+
+        .sidebar-title {
+            color: #98a69f;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            margin: 10px 12px 15px;
+        }
+
+        .sidebar .nav-link {
+            color: #60736b;
+            padding: 12px 14px;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: var(--verde-claro);
+            color: var(--verde-oscuro);
+            font-weight: 600;
+        }
+
+        /* Contenido */
+        .contenido {
+            padding: 38px;
+            min-width: 0;
+        }
+
+        .saludo {
+            margin-bottom: 28px;
+        }
+
+        .saludo h1 {
+            font-size: 29px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .saludo p {
+            color: #77877f;
+            margin: 0;
+        }
+
+        /* Tarjetas */
+        .tarjeta {
+            background-color: white;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(40, 94, 83, 0.035);
+        }
+
+        .tarjeta-estadistica {
+            height: 100%;
+        }
+
+        .bienvenida {
+            background-color: var(--verde-claro);
+            border: none;
+            padding: 30px;
+            margin-bottom: 32px;
+            height: auto;
+            min-height: 0;
+        }
+
+        .bienvenida h2 {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .bienvenida p {
+            color: #536f65;
+            line-height: 1.7;
+        }
+
+        /* Botones */
+        .btn-calmind {
+            background-color: var(--verde);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-calmind:hover {
+            background-color: var(--verde-oscuro);
+            color: white;
+        }
+
+        .btn-outline-calmind {
+            color: var(--verde);
+            border: 1px solid var(--verde);
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .btn-outline-calmind:hover {
+            background-color: var(--verde);
+            color: white;
+        }
+
+        .seccion-titulo {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        /* Estadísticas */
+        .dato-etiqueta {
+            color: #77877f;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .dato-valor {
+            color: var(--verde-oscuro);
+            font-size: 34px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .dato-unidad {
+            color: #83918a;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .icono-tarjeta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 43px;
+            height: 43px;
+            background-color: var(--verde-claro);
+            border-radius: 11px;
+            color: var(--verde-oscuro);
+            font-size: 20px;
+            margin-bottom: 17px;
+        }
+
+        /* Resultado */
+        .detalle p {
+            color: #63756d;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .detalle strong {
+            color: var(--texto);
+        }
+
+        .clasificacion {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 7px 13px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .basica {
+            background-color: #e3f2e8;
+            color: #39734b;
+        }
+
+        .moderada {
+            background-color: #fff2d9;
+            color: #946b19;
+        }
+
+        .prioritaria {
+            background-color: #fbe5e3;
+            color: #a44740;
+        }
+
+        .nota {
+            color: #89978f;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Menú móvil */
+        .offcanvas {
+            background-color: white;
+        }
+
+        .offcanvas .nav-link {
+            color: #60736b;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .offcanvas .nav-link:hover {
+            background-color: var(--verde-claro);
+            color: var(--verde-oscuro);
+        }
+
+        footer {
+            color: #98a69f;
+            font-size: 12px;
+            padding: 25px 0;
+        }
+
+        @media (max-width: 767px) {
+            .contenido {
+                padding: 25px 18px;
+            }
+
+            .saludo h1 {
+                font-size: 25px;
+            }
+
+            .bienvenida {
+                padding: 23px;
+            }
+        }
+    </style>
 </head>
-<body class="bg-light">
-  <nav class="navbar navbar-dark bg-dark">
+
+<body>
+
+    <!-- Barra superior -->
+    <nav class="navbar sticky-top">
+        <div class="container-fluid px-4">
+
+            <button class="btn btn-outline-calmind d-md-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#menu">
+                ☰
+            </button>
+
+            <a class="navbar-brand ms-2" href="{% url 'panel' %}">
+                calmind <span style="color: #83b9a3;">•</span>
+            </a>
+
+            <div class="dropdown ms-auto">
+
+                <button class="btn usuario-btn dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown">
+                    {{ request.user.username }}
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <li>
+                        <a class="dropdown-item" href="{% url 'panel' %}">
+                            Mi panel
+                        </a>
+                    </li>
+
+                    <li><hr class="dropdown-divider"></li>
+
+                    <li>
+                        <form method="post" action="{% url 'salir' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown-item">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+
     <div class="container-fluid">
-      <button class="btn btn-outline-light d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu">☰</button>
-      <a class="navbar-brand ms-2" href="{% url 'inicio' %}">Mi Panel</a>
-      <div class="dropdown">
-        <a class="btn btn-dark dropdown-toggle" href="#" data-bs-toggle="dropdown">Usuario</a>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="#">Perfil</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="{% url 'login' %}">Cerrar sesión</a></li>
-        </ul>
-      </div>
+        <div class="row">
+
+            <!-- Menú lateral para computadora -->
+            <aside class="col-md-3 col-lg-2 d-none d-md-block sidebar">
+
+                <p class="sidebar-title">MENÚ PRINCIPAL</p>
+
+                <ul class="nav flex-column">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'panel' %}">
+                            ◈ &nbsp; Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'cuestionario' %}">
+                            ♡ &nbsp; Cuestionario
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'historial' %}">
+                            ▤ &nbsp; Historial de evaluaciones
+                        </a>
+                    </li>
+
+                </ul>
+
+                <div class="mt-5 p-3 rounded-3"
+                     style="background-color: var(--verde-claro);">
+
+                    <p class="small mb-1 fw-bold"
+                       style="color: var(--verde-oscuro);">
+                        Recuerda
+                    </p>
+
+                    <p class="small mb-0"
+                       style="color: #668078;">
+                        Dedicar tiempo a tu bienestar también es importante.
+                    </p>
+
+                </div>
+
+            </aside>
+
+
+            <!-- Menú lateral para celular -->
+            <div class="offcanvas offcanvas-start"
+                 tabindex="-1"
+                 id="menu">
+
+                <div class="offcanvas-header">
+
+                    <h5 class="offcanvas-title fw-bold"
+                        style="color: var(--verde-oscuro);">
+                        calmind •
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="offcanvas">
+                    </button>
+
+                </div>
+
+                <div class="offcanvas-body">
+
+                    <ul class="nav flex-column">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'panel' %}">
+                                ◈ &nbsp; Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'cuestionario' %}">
+                                ♡ &nbsp; Cuestionario
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'historial' %}">
+                                ▤ &nbsp; Historial de evaluaciones
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- Contenido principal -->
+            <main class="col-md-9 col-lg-10 contenido">
+
+                <div class="saludo">
+
+                    <h1>¡Bienvenido a Calmind!</h1>
+
+                    <p>
+                        Hola, {{ request.user.username }}.
+                        Este es tu espacio de bienestar.
+                    </p>
+
+                </div>
+
+
+                <!-- Tarjeta de bienvenida -->
+                <section class="tarjeta bienvenida">
+
+                    <h2>Tu bienestar importa ♡</h2>
+
+                    <p>
+                        Calmind te permite evaluar tu estrés percibido,
+                        la calidad de tu descanso y tu carga académica
+                        mediante un sistema de inferencia difusa.
+                    </p>
+
+                    <p class="small">
+                        Completa tus evaluaciones para obtener una
+                        orientación general sobre tu bienestar.
+                    </p>
+
+                    <a href="{% url 'cuestionario' %}"
+                       class="btn btn-calmind">
+                        Realizar evaluación →
+                    </a>
+
+                </section>
+
+
+                <!-- Resumen de actividad -->
+                <h2 class="seccion-titulo">
+                    Resumen de tu actividad
+                </h2>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+
+                        <div class="tarjeta tarjeta-estadistica">
+
+                            <div class="icono-tarjeta">▤</div>
+
+                            <p class="dato-etiqueta">
+                                Evaluaciones realizadas
+                            </p>
+
+                            <p class="dato-valor">
+                                {{ total_evaluaciones }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="tarjeta tarjeta-estadistica">
+
+                            <div class="icono-tarjeta">♡</div>
+
+                            <p class="dato-etiqueta">
+                                Último puntaje de estrés
+                            </p>
+
+                            {% if ultima_evaluacion %}
+
+                                <p class="dato-valor">
+                                    {{ ultima_evaluacion.puntaje_estres }}
+                                    <span class="dato-unidad">/ 40</span>
+                                </p>
+
+                            {% else %}
+
+                                <p class="text-muted mb-0">
+                                    Sin evaluaciones
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="tarjeta tarjeta-estadistica">
+
+                            <div class="icono-tarjeta">✧</div>
+
+                            <p class="dato-etiqueta">
+                                Valor de orientación
+                            </p>
+
+                            {% if ultima_evaluacion %}
+
+                                <p class="dato-valor">
+                                    {{ ultima_evaluacion.valor_orientacion|floatformat:2 }}
+                                    <span class="dato-unidad">/ 10</span>
+                                </p>
+
+                            {% else %}
+
+                                <p class="text-muted mb-0">
+                                    Sin evaluaciones
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Último resultado -->
+                <section class="tarjeta mb-4">
+
+                    <h2 class="seccion-titulo">
+                        Resultado de tu última evaluación
+                    </h2>
+
+                    {% if ultima_evaluacion %}
+
+                        <div class="detalle">
+
+                            <p>
+                                <strong>Fecha:</strong>
+                                {{ ultima_evaluacion.fecha|date:"d/m/Y H:i" }}
+                            </p>
+
+                            <p>
+                                <strong>Calidad del descanso:</strong>
+                                {{ ultima_evaluacion.descanso }} / 10
+                            </p>
+
+                            <p>
+                                <strong>Carga académica:</strong>
+                                {{ ultima_evaluacion.carga_academica }} / 10
+                            </p>
+
+                            <p>
+                                <strong>Clasificación:</strong>
+
+                                {% if ultima_evaluacion.clasificacion == 'basica' %}
+
+                                    <span class="clasificacion basica">
+                                        Básica
+                                    </span>
+
+                                {% elif ultima_evaluacion.clasificacion == 'moderada' %}
+
+                                    <span class="clasificacion moderada">
+                                        Moderada
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="clasificacion prioritaria">
+                                        Prioritaria
+                                    </span>
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                        <p class="nota mb-0">
+                            Este resultado es una orientación generada
+                            por el sistema inteligente de Calmind.
+                            No constituye un diagnóstico psicológico
+                            ni sustituye la atención profesional.
+                        </p>
+
+                    {% else %}
+
+                        <p class="text-muted mb-0">
+                            Todavía no tienes evaluaciones registradas.
+                            Realiza tu primer cuestionario para consultar
+                            tus resultados aquí.
+                        </p>
+
+                    {% endif %}
+
+                </section>
+
+
+                <!-- Historial -->
+                <section class="tarjeta">
+
+                    <div class="icono-tarjeta">▤</div>
+
+                    <h2 class="seccion-titulo">
+                        Mi historial
+                    </h2>
+
+                    <p class="text-muted small">
+                        Consulta tus evaluaciones anteriores y revisa
+                        cómo han cambiado tus resultados.
+                    </p>
+
+                    <a href="{% url 'historial' %}"
+                       class="btn btn-outline-calmind">
+                        Consultar historial →
+                    </a>
+
+                </section>
+
+
+                <footer class="text-center">
+                    Calmind · Bienestar emocional universitario
+                </footer>
+
+            </main>
+
+        </div>
     </div>
-  </nav>
 
-  <div class="container-fluid">
-    <div class="row">
-      <aside class="col-md-3 col-lg-2 d-none d-md-block bg-white border-end min-vh-100 p-3">
-        <ul class="nav flex-column">
-          <li class="nav-item"><a class="nav-link active" href="{% url 'inicio' %}">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Usuarios</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Reportes</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Configuración</a></li>
-        </ul>
-      </aside>
 
-      <div class="offcanvas offcanvas-start" tabindex="-1" id="menu">
-        <div class="offcanvas-header">
-          <h5 class="offcanvas-title">Menú</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-        </div>
-        <div class="offcanvas-body">
-          <ul class="nav flex-column">
-            <li class="nav-item"><a class="nav-link active" href="{% url 'inicio' %}">Inicio</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Usuarios</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Reportes</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Configuración</a></li>
-          </ul>
-        </div>
-      </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-      <main class="col-md-9 col-lg-10 p-4">
-        <h1 class="h3 mb-4">Resumen</h1>
-        <div class="row g-3 mb-4">
-          <div class="col-sm-6 col-xl-3"><div class="card"><div class="card-body"><div class="text-muted small">Usuarios</div><div class="fs-3 fw-semibold">{{ usuarios }}</div></div></div></div>
-          <div class="col-sm-6 col-xl-3"><div class="card"><div class="card-body"><div class="text-muted small">Ventas</div><div class="fs-3 fw-semibold">$ {{ ventas }}</div></div></div></div>
-          <div class="col-sm-6 col-xl-3"><div class="card"><div class="card-body"><div class="text-muted small">Pendientes</div><div class="fs-3 fw-semibold">17</div></div></div></div>
-          <div class="col-sm-6 col-xl-3"><div class="card"><div class="card-body"><div class="text-muted small">Incidencias</div><div class="fs-3 fw-semibold text-danger">3</div></div></div></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">Últimos registros</div>
-          <div class="table-responsive">
-            <table class="table table-hover mb-0">
-              <thead><tr><th>#</th><th>Nombre</th><th>Correo</th><th>Estado</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>Ana López</td><td>ana@correo.com</td><td><span class="badge text-bg-success">Activo</span></td></tr>
-                <tr><td>2</td><td>Luis Pérez</td><td>luis@correo.com</td><td><span class="badge text-bg-warning">Pendiente</span></td></tr>
-                <tr><td>3</td><td>María Ruiz</td><td>maria@correo.com</td><td><span class="badge text-bg-secondary">Inactivo</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </main>
-    </div>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

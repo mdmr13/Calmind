@@ -1,0 +1,265 @@
+
+{% extends 'web/base.html' %}
+
+{% block title %}Recomendaciones | Calmind{% endblock %}
+
+{% block content %}
+
+<style>
+    .recomendaciones-contenedor {
+        max-width: 1050px;
+        margin: auto;
+        color: #34483c;
+    }
+
+    .encabezado-recomendaciones {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .encabezado-recomendaciones h1 {
+        color: #426b57;
+        font-weight: 700;
+    }
+
+    .encabezado-recomendaciones p {
+        color: #718078;
+    }
+
+    .resultado-resumen {
+        background: #eaf3ed;
+        border: 1px solid #dce9df;
+        border-radius: 18px;
+        padding: 22px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .resultado-resumen h2 {
+        color: #426b57;
+        font-weight: 700;
+    }
+
+    .tarjeta-recomendacion {
+        background: white;
+        border: 1px solid #e3ece5;
+        border-radius: 18px;
+        padding: 28px;
+        height: 100%;
+        box-shadow: 0 5px 18px rgba(57, 91, 70, 0.06);
+    }
+
+    .icono-recomendacion {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: #eaf3ed;
+        color: #426b57;
+        font-size: 26px;
+        margin-bottom: 18px;
+    }
+
+    .tarjeta-recomendacion h3 {
+        color: #426b57;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .tarjeta-recomendacion p {
+        color: #718078;
+        line-height: 1.7;
+    }
+
+    .pasos {
+        background: #f5f8f5;
+        border-radius: 12px;
+        padding: 15px;
+        color: #53645a;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .aviso {
+        background: #eaf3ed;
+        border-radius: 14px;
+        padding: 20px;
+        color: #536f65;
+        margin-top: 30px;
+    }
+
+    .btn-calmind {
+        background: #6f9b83;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 11px 22px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-calmind:hover {
+        background: #426b57;
+        color: white;
+    }
+
+    .btn-secundario {
+        color: #426b57;
+        border: 1px solid #b9d0c0;
+        border-radius: 10px;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .btn-secundario:hover {
+        background: #eaf3ed;
+        color: #426b57;
+    }
+</style>
+
+<div class="recomendaciones-contenedor">
+
+    <div class="encabezado-recomendaciones">
+        <h1>Recomendaciones para tu bienestar 🌿</h1>
+        <p>
+            Pequeñas acciones que puedes incorporar a tu rutina
+            para cuidar tu bienestar emocional y académico.
+        </p>
+    </div>
+
+    <div class="resultado-resumen">
+        <h2 class="h5">Tu evaluación más reciente</h2>
+
+        <p class="mb-1">
+            Nivel de orientación:
+            <strong>
+                {% if evaluacion.clasificacion == 'basica' %}
+                    Básica
+                {% elif evaluacion.clasificacion == 'moderada' %}
+                    Moderada
+                {% else %}
+                    Prioritaria
+                {% endif %}
+            </strong>
+        </p>
+
+        <p class="mb-0">
+            Valor de orientación:
+            <strong>{{ evaluacion.valor_orientacion|floatformat:2 }} / 10</strong>
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="tarjeta-recomendacion">
+
+                <div class="icono-recomendacion">
+                    <i class="bi bi-wind"></i>
+                </div>
+
+                <h3>Respiración consciente</h3>
+
+                <p>
+                    Dedica unos minutos a realizar respiraciones lentas
+                    y conscientes. Esta práctica puede ayudarte a hacer
+                    una pausa y recuperar la calma.
+                </p>
+
+                <div class="pasos">
+                    <strong>Actividad sugerida:</strong>
+                    <ol class="mb-0 ps-3">
+                        <li>Busca un lugar tranquilo.</li>
+                        <li>Inhala lentamente.</li>
+                        <li>Exhala sin apresurarte.</li>
+                        <li>Repite durante unos minutos.</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tarjeta-recomendacion">
+
+                <div class="icono-recomendacion">
+                    <i class="bi bi-flower1"></i>
+                </div>
+
+                <h3>Relajación y descanso</h3>
+
+                <p>
+                    Procura establecer momentos de descanso durante
+                    el día y mantener hábitos que favorezcan una rutina
+                    de sueño regular.
+                </p>
+
+                <div class="pasos">
+                    <strong>Actividad sugerida:</strong>
+                    <ol class="mb-0 ps-3">
+                        <li>Haz pausas entre actividades.</li>
+                        <li>Reduce las distracciones antes de dormir.</li>
+                        <li>Realiza una actividad tranquila.</li>
+                        <li>Procura mantener horarios regulares.</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tarjeta-recomendacion">
+
+                <div class="icono-recomendacion">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+
+                <h3>Organización del tiempo</h3>
+
+                <p>
+                    Divide tus actividades académicas en tareas pequeñas
+                    y establece prioridades para organizar mejor
+                    tus responsabilidades.
+                </p>
+
+                <div class="pasos">
+                    <strong>Actividad sugerida:</strong>
+                    <ol class="mb-0 ps-3">
+                        <li>Escribe tus pendientes.</li>
+                        <li>Identifica las tareas prioritarias.</li>
+                        <li>Asigna tiempos realistas.</li>
+                        <li>Incluye descansos en tu planificación.</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="aviso">
+        <strong>Recuerda:</strong>
+        Estas recomendaciones son sugerencias generales de autocuidado.
+        No sustituyen la atención psicológica profesional. Si sientes que
+        necesitas apoyo, puedes acudir con un profesional de la salud mental.
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+        <a href="{% url 'panel' %}" class="btn-calmind">
+            Volver al panel
+        </a>
+
+        <a href="{% url 'cuestionario' %}" class="btn-secundario">
+            Realizar otra evaluación
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

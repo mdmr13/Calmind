@@ -1,0 +1,194 @@
+{% extends 'web/base.html' %}
+
+{% block title %}Aviso informativo | Calmind{% endblock %}
+
+{% block extra_css %}
+<style>
+    .aviso-contenedor {
+        max-width: 900px;
+        margin: 35px auto;
+    }
+
+    .aviso-encabezado {
+        background: linear-gradient(135deg, #39796b, #6f9b83);
+        color: white;
+        padding: 35px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .aviso-tarjeta {
+        background: white;
+        border: 1px solid #e5eee9;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 14px rgba(0,0,0,.04);
+    }
+
+    .aviso-tarjeta h4 {
+        color: #39796b;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .aviso-tarjeta p,
+    .aviso-tarjeta li {
+        color: #58665f;
+        line-height: 1.7;
+    }
+
+    .aviso-icono {
+        font-size: 25px;
+        margin-right: 8px;
+    }
+
+    .aviso-nota {
+        background: #eaf4ef;
+        border-left: 5px solid #39796b;
+        padding: 20px;
+        border-radius: 10px;
+        color: #315e50;
+    }
+
+    .aviso-botones {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 28px 0;
+    }
+
+    .btn-calmind {
+        background: #39796b;
+        color: white;
+        border: none;
+        padding: 11px 24px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .btn-calmind:hover {
+        background: #285e53;
+        color: white;
+    }
+
+    .btn-secundario {
+        border: 1px solid #39796b;
+        color: #39796b;
+        padding: 11px 24px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .btn-secundario:hover {
+        background: #eaf4ef;
+        color: #285e53;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container aviso-contenedor">
+
+    <div class="aviso-encabezado">
+        <h1 class="fw-bold mb-3">Aviso informativo</h1>
+        <p class="mb-0">
+            Información importante sobre el funcionamiento, los resultados
+            y el uso responsable de Calmind.
+        </p>
+    </div>
+
+    <div class="aviso-tarjeta">
+        <h4><span class="aviso-icono">🌿</span>¿Qué es Calmind?</h4>
+        <p>
+            Calmind es un sistema web de orientación sobre bienestar dirigido
+            a estudiantes universitarios. Su propósito es ayudar a identificar
+            algunos factores relacionados con el bienestar académico y personal,
+            como el estrés percibido, la calidad del descanso y la carga académica.
+        </p>
+    </div>
+
+    <div class="aviso-tarjeta">
+        <h4><span class="aviso-icono">📝</span>Sobre el cuestionario</h4>
+        <p>
+            La plataforma incluye un cuestionario de estrés percibido y preguntas
+            complementarias sobre descanso y carga académica. Las respuestas
+            proporcionadas se utilizan para generar una evaluación orientativa
+            del bienestar.
+        </p>
+        <p class="mb-0">
+            Es importante responder de acuerdo con la experiencia personal,
+            sin intentar obtener una clasificación determinada.
+        </p>
+    </div>
+
+    <div class="aviso-tarjeta">
+        <h4><span class="aviso-icono">⚙️</span>Funcionamiento del sistema inteligente</h4>
+        <p>
+            Calmind utiliza un sistema de inferencia difusa basado en el método
+            Mamdani. Este sistema procesa los valores del cuestionario mediante
+            funciones de pertenencia y reglas para generar un resultado de
+            orientación.
+        </p>
+        <p class="mb-0">
+            Los resultados se presentan en tres niveles: básico, moderado
+            y prioritario. Estos niveles sirven como referencia orientativa
+            y no representan un diagnóstico clínico.
+        </p>
+    </div>
+
+    <div class="aviso-nota mb-4">
+        <h5 class="fw-bold">Importante: los resultados no son un diagnóstico</h5>
+        <p class="mb-0">
+            Calmind es una herramienta de orientación académica y de bienestar.
+            No sustituye una evaluación psicológica, un diagnóstico profesional
+            ni un tratamiento. Si experimentas malestar emocional persistente
+            o necesitas apoyo, considera acudir con un profesional de la salud
+            mental.
+        </p>
+    </div>
+
+    <div class="aviso-tarjeta">
+        <h4><span class="aviso-icono">🔒</span>Información y datos personales</h4>
+        <p>
+            Las respuestas y evaluaciones se asocian con la cuenta del usuario
+            y se almacenan en la base de datos de la aplicación para mostrar
+            resultados e historial dentro de la plataforma.
+        </p>
+        <p class="mb-0">
+            Se recomienda utilizar la plataforma de manera responsable y evitar
+            compartir las credenciales de acceso con otras personas.
+        </p>
+    </div>
+
+    <div class="aviso-tarjeta">
+        <h4><span class="aviso-icono">💚</span>Uso responsable</h4>
+        <ul class="mb-0">
+            <li>Utiliza Calmind como una herramienta complementaria de orientación.</li>
+            <li>Responde el cuestionario de manera honesta.</li>
+            <li>Consulta tu historial para observar tus resultados anteriores.</li>
+            <li>Busca apoyo profesional cuando consideres que lo necesitas.</li>
+        </ul>
+    </div>
+
+    <div class="aviso-botones">
+        <a href="{% url 'inicio' %}" class="btn-calmind">
+            Volver al inicio
+        </a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'panel' %}" class="btn-secundario">
+                Ir a mi panel
+            </a>
+        {% else %}
+            <a href="{% url 'registro' %}" class="btn-secundario">
+                Crear una cuenta
+            </a>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

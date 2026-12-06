@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Cuestionario | Calmind</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #39796b;
+            --verde-oscuro: #285e53;
+            --verde-claro: #e4f1ec;
+            --fondo: #f5f8f6;
+            --texto: #263d37;
+            --borde: #e5ede8;
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: white;
+            border-bottom: 1px solid var(--borde);
+            padding: 14px 0;
+        }
+
+        .navbar-brand {
+            color: var(--verde-oscuro);
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .navbar-brand:hover {
+            color: var(--verde);
+        }
+
+        .btn-outline-calmind {
+            color: var(--verde);
+            border: 1px solid var(--verde);
+            border-radius: 8px;
+            padding: 9px 16px;
+        }
+
+        .btn-outline-calmind:hover {
+            background-color: var(--verde);
+            color: white;
+        }
+
+        .contenido {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .encabezado {
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            font-size: 29px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .encabezado p {
+            color: #77877f;
+        }
+
+        .tarjeta {
+            background-color: white;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(40, 94, 83, 0.035);
+        }
+
+        .introduccion {
+            background-color: var(--verde-claro);
+            border: none;
+        }
+
+        .introduccion h2 {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .introduccion p {
+            color: #536f65;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .seccion-titulo {
+            color: var(--verde-oscuro);
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .seccion-descripcion {
+            color: #77877f;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .pregunta {
+            border: 1px solid var(--borde);
+            border-radius: 11px;
+            padding: 20px;
+            margin-bottom: 17px;
+            background-color: #fff;
+        }
+
+        .numero-pregunta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--verde-claro);
+            color: var(--verde-oscuro);
+            font-weight: bold;
+            font-size: 13px;
+            margin-right: 8px;
+        }
+
+        .texto-pregunta {
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .form-select {
+            border-color: var(--borde);
+            border-radius: 8px;
+            padding: 11px;
+        }
+
+        .form-select:focus {
+            border-color: var(--verde);
+            box-shadow: 0 0 0 0.2rem rgba(57, 121, 107, 0.12);
+        }
+
+        .btn-calmind {
+            background-color: var(--verde);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 22px;
+            font-weight: 600;
+        }
+
+        .btn-calmind:hover {
+            background-color: var(--verde-oscuro);
+            color: white;
+        }
+
+        .resultado {
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            padding: 28px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .resultado h2 {
+            color: var(--verde-oscuro);
+            font-weight: bold;
+        }
+
+        .valor-resultado {
+            color: var(--verde);
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .clasificacion {
+            display: inline-block;
+            border-radius: 25px;
+            padding: 10px 22px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .basica {
+            background-color: #e3f2e8;
+            color: #39734b;
+        }
+
+        .moderada {
+            background-color: #fff2d9;
+            color: #946b19;
+        }
+
+        .prioritaria {
+            background-color: #fbe5e3;
+            color: #a44740;
+        }
+
+        .mensaje-informativo {
+            background-color: var(--verde-claro);
+            border: none;
+            border-radius: 10px;
+            color: #536f65;
+            padding: 17px;
+        }
+
+        .alert-success {
+            border-radius: 10px;
+        }
+
+        .nota {
+            color: #89978f;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        footer {
+            color: #98a69f;
+            font-size: 12px;
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 576px) {
+            .contenido {
+                padding: 25px 14px;
+            }
+
+            .tarjeta {
+                padding: 21px;
+            }
+
+            .encabezado h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <nav class="navbar sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="{% url 'panel' %}">
+                calmind <span style="color: #83b9a3;">•</span>
+            </a>
+
+            <a class="btn btn-outline-calmind"
+               href="{% url 'panel' %}">
+                Volver al panel
+            </a>
+
+        </div>
+    </nav>
+
+    <main class="contenido">
+
+        <!-- Encabezado -->
+        <div class="encabezado">
+
+            <h1>Cuestionario de bienestar ♡</h1>
+
+            <p>
+                Conoce cómo se encuentran tu estrés, descanso
+                y carga académica.
+            </p>
+
+        </div>
+
+        {% if mensaje %}
+
+            <!-- Confirmación -->
+            <div class="alert alert-success">
+                <h2 class="h5 fw-bold">{{ mensaje }}</h2>
+
+                <p class="mb-0">
+                    Tu puntuación de estrés es:
+                    <strong>{{ puntaje_estres }} de 40</strong>.
+                </p>
+            </div>
+
+            <!-- Resultado del sistema difuso -->
+            <section class="tarjeta resultado">
+
+                <div class="mb-3"
+                     style="font-size: 30px; color: var(--verde);">
+                    ✧
+                </div>
+
+                <h2 class="h4 mb-3">
+                    Resultado de tu evaluación
+                </h2>
+
+                <p class="text-muted">
+                    El sistema de inferencia difusa Mamdani
+                    ha procesado tus respuestas.
+                </p>
+
+                <p class="mb-1">
+                    Valor de orientación
+                </p>
+
+                <div class="valor-resultado">
+                    {{ resultado_difuso.valor }}
+                    <span class="fs-4">/ 10</span>
+                </div>
+
+                <hr class="my-4">
+
+                <p class="fw-semibold mb-3">
+                    Nivel de orientación recomendado
+                </p>
+
+                {% if resultado_difuso.etiqueta == 'basica' %}
+
+                    <span class="clasificacion basica">
+                        Básica
+                    </span>
+
+                    <p class="mt-4">
+                        Tus respuestas indican condiciones de bienestar
+                        relativamente favorables. Se recomienda mantener
+                        hábitos saludables y continuar cuidando tu bienestar.
+                    </p>
+
+                {% elif resultado_difuso.etiqueta == 'moderada' %}
+
+                    <span class="clasificacion moderada">
+                        Moderada
+                    </span>
+
+                    <p class="mt-4">
+                        Tus respuestas muestran algunos aspectos que
+                        podrían beneficiarse de atención. Se recomienda
+                        revisar tus hábitos de descanso, manejo del estrés
+                        y organización académica.
+                    </p>
+
+                {% else %}
+
+                    <span class="clasificacion prioritaria">
+                        Prioritaria
+                    </span>
+
+                    <p class="mt-4">
+                        Tus respuestas indican varios aspectos que
+                        requieren atención. Se recomienda buscar
+                        acompañamiento y apoyo psicológico profesional.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+            <div class="mensaje-informativo mt-4">
+                <strong>Importante:</strong>
+                Este resultado es una orientación generada mediante
+                un modelo académico de inferencia difusa. No constituye
+                un diagnóstico psicológico ni sustituye una evaluación
+                profesional.
+            </div>
+
+            <a href="{% url 'recomendaciones' %}"
+               class="btn btn-calmind w-100 mt-4">
+                Ver recomendaciones →
+            </a>
+
+        {% else %}
+
+            <!-- Introducción -->
+            <section class="tarjeta introduccion">
+
+                <h2>Tu bienestar es importante</h2>
+
+                <p>
+                    Este cuestionario tiene como objetivo conocer tu
+                    percepción del estrés, la calidad de tu descanso
+                    y tu carga académica.
+                </p>
+
+                <p class="mt-3">
+                    Responde pensando en cómo te has sentido durante
+                    el último mes. No existen respuestas buenas o malas.
+                </p>
+
+            </section>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <!-- Sección 1: Estrés percibido -->
+                <section class="tarjeta">
+
+                    <h2 class="seccion-titulo">
+                        01. Estrés percibido
+                    </h2>
+
+                    <p class="seccion-descripcion">
+                        Selecciona la frecuencia con la que has
+                        experimentado cada situación durante el último mes.
+                    </p>
+
+                    {% for numero in "1234567890" %}
+
+                    <div class="pregunta">
+
+                        <label class="texto-pregunta">
+                            <span class="numero-pregunta">
+                                {{ forloop.counter }}
+                            </span>
+
+                            Pregunta {{ forloop.counter }}
+                        </label>
+
+                        <p>
+                            {% if forloop.counter == 1 %}
+                                ¿Con qué frecuencia te has sentido afectado por algo que ocurrió inesperadamente?
+                            {% elif forloop.counter == 2 %}
+                                ¿Con qué frecuencia te has sentido incapaz de controlar las cosas importantes de tu vida?
+                            {% elif forloop.counter == 3 %}
+                                ¿Con qué frecuencia te has sentido nervioso o estresado?
+                            {% elif forloop.counter == 4 %}
+                                ¿Con qué frecuencia has sentido confianza en tu capacidad para manejar tus problemas personales?
+                            {% elif forloop.counter == 5 %}
+                                ¿Con qué frecuencia has sentido que las cosas te salían bien?
+                            {% elif forloop.counter == 6 %}
+                                ¿Con qué frecuencia has sentido que no podías afrontar todas las cosas que tenías que hacer?
+                            {% elif forloop.counter == 7 %}
+                                ¿Con qué frecuencia has podido controlar las dificultades de tu vida?
+                            {% elif forloop.counter == 8 %}
+                                ¿Con qué frecuencia has sentido que tenías todo bajo control?
+                            {% elif forloop.counter == 9 %}
+                                ¿Con qué frecuencia te has enfadado por situaciones que estaban fuera de tu control?
+                            {% else %}
+                                ¿Con qué frecuencia has sentido que las dificultades se acumulaban tanto que no podías superarlas?
+                            {% endif %}
+                        </p>
+
+                        <select class="form-select"
+                                name="estres_{{ forloop.counter }}"
+                                required>
+
+                            <option value="">
+                                Selecciona una respuesta
+                            </option>
+
+                            <option value="0">Nunca</option>
+                            <option value="1">Casi nunca</option>
+                            <option value="2">De vez en cuando</option>
+                            <option value="3">A menudo</option>
+                            <option value="4">Muy a menudo</option>
+
+                        </select>
+
+                    </div>
+
+                    {% endfor %}
+
+                </section>
+
+                <!-- Sección 2: Calidad del descanso -->
+                <section class="tarjeta">
+
+                    <h2 class="seccion-titulo">
+                        02. Calidad del descanso
+                    </h2>
+
+                    <p class="seccion-descripcion">
+                        Evalúa cómo ha sido tu descanso durante el último mes.
+                    </p>
+
+                    <label for="descanso"
+                           class="form-label fw-semibold">
+                        ¿Cómo calificarías la calidad de tu descanso?
+                    </label>
+
+                    <select class="form-select"
+                            id="descanso"
+                            name="descanso"
+                            required>
+
+                        <option value="" selected disabled>
+                            Selecciona la calidad de tu descanso
+                        </option>
+
+                        {% for valor in "0123456789" %}
+                            <option value="{{ forloop.counter0 }}">
+                                {{ forloop.counter0 }}
+                                {% if forloop.counter0 == 0 %}
+                                    - Muy mala
+                                {% endif %}
+                            </option>
+                        {% endfor %}
+
+                        <option value="10">10 - Excelente</option>
+
+                    </select>
+
+                    <p class="nota mt-2 mb-0">
+                        0 representa un descanso muy malo y 10 un descanso excelente.
+                    </p>
+
+                </section>
+
+                <!-- Sección 3: Carga académica -->
+                <section class="tarjeta">
+
+                    <h2 class="seccion-titulo">
+                        03. Carga académica
+                    </h2>
+
+                    <p class="seccion-descripcion">
+                        Evalúa qué tan pesada ha sido tu carga académica
+                        durante el último mes.
+                    </p>
+
+                    <label for="carga_academica"
+                           class="form-label fw-semibold">
+                        ¿Qué tan pesada has sentido tu carga académica?
+                    </label>
+
+                    <select class="form-select"
+                            id="carga_academica"
+                            name="carga_academica"
+                            required>
+
+                        <option value="" selected disabled>
+                            Selecciona tu carga académica
+                        </option>
+
+                        {% for valor in "0123456789" %}
+                            <option value="{{ forloop.counter0 }}">
+                                {{ forloop.counter0 }}
+                                {% if forloop.counter0 == 0 %}
+                                    - Nada pesada
+                                {% endif %}
+                            </option>
+                        {% endfor %}
+
+                        <option value="10">
+                            10 - Extremadamente pesada
+                        </option>
+
+                    </select>
+
+                    <p class="nota mt-2 mb-0">
+                        0 representa una carga académica muy ligera
+                        y 10 una carga extremadamente pesada.
+                    </p>
+
+                </section>
+
+                <!-- Aviso y envío -->
+                <div class="mensaje-informativo mb-4">
+                    Tus respuestas servirán para generar una orientación
+                    sobre tu bienestar. Este cuestionario no sustituye
+                    una evaluación psicológica profesional.
+                </div>
+
+                <button type="submit"
+                        class="btn btn-calmind w-100">
+                    Enviar respuestas →
+                </button>
+
+            </form>
+
+        {% endif %}
+
+        <footer>
+            Calmind · Bienestar emocional universitario
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

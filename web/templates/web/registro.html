@@ -1,0 +1,229 @@
+
+{% extends 'web/base.html' %}
+
+{% block title %}Crear cuenta | Calmind{% endblock %}
+
+{% block content %}
+
+<style>
+    .registro-contenedor {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+    }
+
+    .registro-tarjeta {
+        background: white;
+        width: 100%;
+        max-width: 490px;
+        padding: 38px;
+        border-radius: 18px;
+        border: 1px solid #e5ede8;
+        box-shadow: 0 5px 22px rgba(40, 94, 83, .06);
+    }
+
+    .registro-icono {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        border-radius: 18px;
+        background: #e4f1ec;
+        color: #39796b;
+        font-size: 30px;
+    }
+
+    .registro-tarjeta h1 {
+        color: #285e53;
+        font-size: 27px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .registro-descripcion {
+        color: #7b8982;
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+    .form-label {
+        color: #42574e;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .form-control {
+        padding: 12px;
+        border-radius: 9px;
+        border: 1px solid #dce7e0;
+    }
+
+    .form-control:focus {
+        border-color: #39796b;
+        box-shadow: 0 0 0 .2rem rgba(57, 121, 107, .12);
+    }
+
+    .btn-registro {
+        background: #39796b;
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 13px;
+        border-radius: 9px;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .btn-registro:hover {
+        background: #285e53;
+        color: white;
+    }
+
+    .enlace-login {
+        color: #39796b;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .enlace-login:hover {
+        color: #285e53;
+        text-decoration: underline;
+    }
+
+    .registro-pie {
+        text-align: center;
+        color: #89978f;
+        font-size: 13px;
+        margin-top: 25px;
+    }
+</style>
+
+
+<div class="registro-contenedor">
+
+    <div class="registro-tarjeta">
+
+        <div class="registro-icono">
+            ♡
+        </div>
+
+        <h1>Crear una cuenta</h1>
+
+        <p class="registro-descripcion">
+            Únete a Calmind y comienza a cuidar tu bienestar.
+        </p>
+
+
+        {% if errores %}
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    {% for error in errores %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Nombre de usuario
+                </label>
+
+                <input type="text"
+                       name="usuario"
+                       class="form-control"
+                       placeholder="Elige un nombre de usuario"
+                       value="{{ usuario }}"
+                       required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Correo electrónico
+                </label>
+
+                <input type="email"
+                       name="correo"
+                       class="form-control"
+                       placeholder="ejemplo@correo.com"
+                       value="{{ correo }}"
+                       required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Contraseña
+                </label>
+
+                <input type="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Mínimo 8 caracteres"
+                       minlength="8"
+                       required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Confirmar contraseña
+                </label>
+
+                <input type="password"
+                       name="confirmar_password"
+                       class="form-control"
+                       placeholder="Escribe nuevamente tu contraseña"
+                       minlength="8"
+                       required>
+
+            </div>
+
+
+            <button type="submit" class="btn btn-registro">
+                Crear cuenta →
+            </button>
+
+        </form>
+
+
+        <div class="text-center mt-4">
+
+            <span class="text-muted small">
+                ¿Ya tienes una cuenta?
+            </span>
+
+            <a href="{% url 'login' %}" class="enlace-login">
+                Inicia sesión
+            </a>
+
+        </div>
+
+
+        <div class="registro-pie">
+            Calmind · Tu bienestar importa
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
